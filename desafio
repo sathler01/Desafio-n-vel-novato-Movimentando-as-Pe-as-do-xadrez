@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+/*
+  xadrez.c - Simulação simples de movimentos
+  - Torre: 5 casas para a direita (for)
+  - Bispo: 5 casas diagonal Cima + Direita (while)
+  - Rainha: 8 casas para a esquerda (do-while)
+
+  Observação: variáveis de contagem são inteiras.
+*/
+
+int main() {
+    // Quantidade de casas definidas diretamente no código
+    int casasTorre = 5;    // Torre vai 5 casas para a direita
+    int casasBispo = 5;    // Bispo vai 5 casas na diagonal (cima + direita)
+    int casasRainha = 8;   // Rainha vai 8 casas para a esquerda
+
+    int i; // contador para usar nas repetições
+
+    // --- Torre (usa for) ---
+    printf("Torre: movendo %d casas para a direita\n", casasTorre);
+    for (i = 0; i < casasTorre; i++) {
+        // A cada casa percorrida, mostramos a direção
+        printf("Direita\n");
+    }
+    printf("\n"); // linha em branco para separar as seções
+
+    // --- Bispo (usa while) ---
+    printf("Bispo: movendo %d casas na diagonal (Cima, Direita)\n", casasBispo);
+    i = 0;
+    while (i < casasBispo) {
+        // Para diagonal, imprimimos duas direções juntas
+        printf("Cima, Direita\n");
+        i = i + 1; // incrementa o contador
+    }
+    printf("\n");
+
+    // --- Rainha (usa do-while) ---
+    printf("Rainha: movendo %d casas para a esquerda\n", casasRainha);
+    i = 0;
+    if (casasRainha > 0) { // garantir que faz pelo menos uma vez quando casasRainha > 0
+        do {
+            printf("Esquerda\n");
+            i = i + 1;
+        } while (i < casasRainha);
+    }
+
+    return 0;
+}
